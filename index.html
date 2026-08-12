@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>西方戰爭史架構</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --panel-soft: #1f2937;
+        --accent: #d97706;
+        --accent-2: #fbbf24;
+        --text: #e5e7eb;
+        --muted: #cbd5e1;
+        --line: rgba(255,255,255,0.12);
+        --shadow: rgba(0, 0, 0, 0.25);
+      }
+
+      * { box-sizing: border-box; }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+        background: linear-gradient(180deg, #0b1120 0%, #111827 100%);
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      a {
+        color: var(--accent-2);
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(15, 23, 42, 0.78);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 72px;
+      }
+
+      .brand {
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .hero {
+        padding: 90px 0 30px;
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 30px;
+        align-items: center;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 7px 12px;
+        border: 1px solid rgba(251, 191, 36, 0.4);
+        border-radius: 999px;
+        color: var(--accent-2);
+        font-size: 0.8rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+      }
+
+      h1, h2, h3 {
+        line-height: 1.2;
+        margin-top: 0;
+      }
+
+      h1 {
+        font-size: clamp(2.3rem, 4vw, 4rem);
+        margin-bottom: 18px;
+      }
+
+      .lead {
+        font-size: 1.08rem;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+
+      .hero-card {
+        background: linear-gradient(160deg, rgba(217,119,6,0.18), rgba(17,24,39,0.9));
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: var(--shadow) 0 20px 40px;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .stat {
+        padding: 14px 12px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid var(--line);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.5rem;
+        color: var(--accent-2);
+      }
+
+      main section {
+        padding: 36px 0;
+      }
+
+      .section-title {
+        font-size: clamp(1.8rem, 2vw, 2.5rem);
+        margin-bottom: 16px;
+      }
+
+      .section-sub {
+        max-width: 75ch;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .panel {
+        background: rgba(17, 24, 39, 0.8);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: var(--shadow) 0 18px 30px;
+      }
+
+      ul {
+        padding-left: 20px;
+        margin: 0;
+      }
+
+      li + li {
+        margin-top: 10px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 18px;
+        margin-top: 10px;
+      }
+
+      .time-item {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: 18px;
+        align-items: start;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .time-item:last-child {
+        border-bottom: none;
+      }
+
+      .time-period {
+        color: var(--accent-2);
+        font-weight: 700;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        background: rgba(17, 24, 39, 0.8);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 22px;
+      }
+
+      .card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(251, 191, 36, 0.12);
+        color: var(--accent-2);
+        font-size: 0.75rem;
+        margin-bottom: 12px;
+      }
+
+      .framework {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .framework .panel {
+        min-height: 220px;
+      }
+
+      .quote {
+        margin-top: 26px;
+        padding: 24px 26px;
+        border-left: 4px solid var(--accent);
+        background: rgba(251, 191, 36, 0.06);
+        border-radius: 12px;
+        color: var(--muted);
+      }
+
+      footer {
+        padding: 26px 0 48px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+
+      @media (max-width: 860px) {
+        .hero-inner,
+        .two-col,
+        .cards,
+        .framework {
+          grid-template-columns: 1fr;
+        }
+
+        .time-item {
+          grid-template-columns: 1fr;
+        }
+
+        .nav {
+          flex-direction: column;
+          justify-content: center;
+          padding: 16px 0;
+        }
+
+        .nav-links {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <div class="brand">Western War History</div>
+        <nav class="nav-links" aria-label="頁面導覽">
+          <a href="#overview">概覽</a>
+          <a href="#timeline">時間線</a>
+          <a href="#drivers">戰爭動因</a>
+          <a href="#patterns">演變模式</a>
+          <a href="#conclusion">結論</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div>
+            <div class="eyebrow">西方戰爭史分析</div>
+            <h1>從城邦衝突到全球秩序：西方戰爭史的結構邏輯</h1>
+            <p class="lead">
+              西方戰爭史並非單純由「英雄戰役」組成，而是一部關於國家形成、宗教衝突、技術變革與權力競逐的長程歷程。
+              若從整體結構來看，戰爭的核心驅動力，始終在於資源、領土、政治合法性與軍事技術的再編排。
+            </p>
+          </div>
+
+          <aside class="hero-card" aria-label="西方戰爭史關鍵特徵">
+            <h3>戰爭史的四個關鍵維度</h3>
+            <div class="stat-grid">
+              <div class="stat">
+                <strong>國家</strong>
+                從城邦到民族國家
+              </div>
+              <div class="stat">
+                <strong>科技</strong>
+                鐵器、火器、工業
+              </div>
+              <div class="stat">
+                <strong>理念</strong>
+                宗教、自由、民族
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="overview">
+        <div class="container">
+          <h2 class="section-title">一、整體架構：戰爭如何被歷史分期</h2>
+          <p class="section-sub">
+            若將西方戰爭史視為一個系統，可以分成五個主要階段：古典、封建、中世紀後期、早期近代、工業與現代。這些階段並不只是時間標籤，而是軍事組織、戰略思想與政治結構共同轉型的結果。
+          </p>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3>第一層：戰爭的主體</h3>
+              <ul>
+                <li>古典時期：城邦、帝國與軍團為主體，戰爭重視戰術與戰略協調。</li>
+                <li>中世紀：封建軍隊與騎士體系，戰爭更依賴領主關係與宗教正當性。</li>
+                <li>早期近代：民族國家興起，常備軍、徵兵制度與資源動員成為核心。</li>
+                <li>工業時代：機械化軍隊、大規模後勤與總體戰成為主軸。</li>
+              </ul>
+            </div>
+
+            <div class="panel">
+              <h3>第二層：戰爭的工具</h3>
+              <ul>
+                <li>古代依賴步兵、騎兵、盾牌與長矛等近距離武器。</li>
+                <li>中世紀出現馬鎧、長柄武器與城堡攻防。</li>
+                <li>近代出現火器、線式步兵與海軍艦隊。</li>
+                <li>現代則有機械化、航空、核威懾與資訊戰。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline">
+        <div class="container">
+          <h2 class="section-title">二、時間線：西方戰爭史的軸線</h2>
+          <div class="timeline">
+            <div class="time-item">
+              <div class="time-period">古典時期</div>
+              <div>
+                <h3>希臘與羅馬：秩序與戰術成熟</h3>
+                <p>
+                  希臘城邦的重裝步兵與羅馬軍團的制度化組織，代表西方戰爭從零散部落衝突轉為有紀律的政治性軍事行動。這一時期強調組織、供給與戰列安排。
+                </p>
+              </div>
+            </div>
+
+            <div class="time-item">
+              <div class="time-period">中世紀</div>
+              <div>
+                <h3>封建秩序與宗教戰爭</h3>
+                <p>
+                  封建社會將戰爭嵌入領主關係，騎士文化與城堡戰相互交織。十字軍、百年戰爭與宗教衝突，顯示戰爭在此階段仍然強烈受到信仰與政治合法性影響。
+                </p>
+              </div>
+            </div>
+
+            <div class="time-item">
+              <div class="time-period">早期近代</div>
+              <div>
+                <h3>火器、專制國家與國家戰爭</h3>
+                <p>
+                  火器革命改造了戰場，步兵線列與野戰砲的結合讓戰鬥更具破壞性。16至18世紀，歐洲國家形成常備軍與稅賦體系，戰爭逐漸從地方性衝突轉為國家資源的總動員。
+                </p>
+              </div>
+            </div>
+
+            <div class="time-item">
+              <div class="time-period">工業時代</div>
+              <div>
+                <h3>總體戰與工業戰爭</h3>
+                <p>
+                  工業革命把鐵、蒸汽、機械與大量生產引入戰場，使得戰爭不再只是軍隊之事，而是產業、交通、民眾與政治意志的整體結合。拿破崙戰爭和第一次世界大戰都展示這種轉變。
+                </p>
+              </div>
+            </div>
+
+            <div class="time-item">
+              <div class="time-period">20世紀</div>
+              <div>
+                <h3>全球化、極權與核威懾</h3>
+                <p>
+                  第二次世界大戰之後，西方戰爭史進入全球化時代：世界大戰、冷戰、反恐戰爭相繼出現。核武器改變了戰爭的邏輯，從「勝利」轉向「威懾與限制」。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="drivers">
+        <div class="container">
+          <h2 class="section-title">三、戰爭的核心動因：不是單一原因，而是多重壓力</h2>
+          <div class="cards">
+            <article class="card">
+              <div class="badge">01</div>
+              <h3>領土與資源</h3>
+              <p>
+                無論是古代羅馬擴張、地中海競爭，還是近代歐洲列強爭奪殖民地，戰爭都與土地、糧食、金屬與海上航線密切相連。
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="badge">02</div>
+              <h3>政治與合法性</h3>
+              <p>
+                國王、皇帝、共和國與民族國家都需要透過戰爭證明自己的統治正當性。戰爭往往是政治意志轉化為制度暴力的方式。
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="badge">03</div>
+              <h3>宗教與意識形態</h3>
+              <p>
+                十字軍、宗教改革後的衝突，以及現代的意識形態戰爭，都表明戰爭經常以價值觀與世界觀為名，將政治鬥爭神聖化。
+              </p>
+            </article>
+          </div>
+
+          <div class="quote">
+            西方戰爭史的關鍵，不只是「誰打贏了」，而是「戰爭如何改變國家組織、社會結構與國際秩序」。
+          </div>
+        </div>
+      </section>
+
+      <section id="patterns">
+        <div class="container">
+          <h2 class="section-title">四、演變模式：歷史中反覆出現的結構特徵</h2>
+          <div class="framework">
+            <div class="panel">
+              <h3>1. 軍事技術決定戰場形態</h3>
+              <p>
+                鐵器、火器、火砲與工業生產方法，不斷重塑戰爭的節奏、規模與傷亡程度。
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3>2. 國家能力提升戰爭規模</h3>
+              <p>
+                由地方軍隊轉向常備軍，再到大規模動員，國家能力成為戰爭勝負的決定性因素。
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3>3. 社會與經濟被戰爭改造</h3>
+              <p>
+                戰爭不只消耗資源，也重構生產方式、稅制、勞動制度與公民身份認同。
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3>4. 國際秩序成為戰爭場域</h3>
+              <p>
+                歐洲王權競爭、拿破崙秩序、第一次世界大戰後的國際體系，以及冷戰的全球對抗，都反映出戰爭與秩序的共生關係。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="conclusion">
+        <div class="container">
+          <h2 class="section-title">五、結論：西方戰爭史的核心命題</h2>
+          <div class="two-col">
+            <div class="panel">
+              <h3>戰爭不是歷史的例外，而是政治與社會的延伸</h3>
+              <p>
+                西方戰爭史可以被理解為一部「權力如何透過暴力重塑社會」的歷史。每一個時代的戰爭，都反映出特定時代的政治組織、技術條件與價值信念。
+              </p>
+            </div>
+
+            <div class="panel">
+              <h3>歷史的真正課題</h3>
+              <p>
+                研究西方戰爭史，不是為了歌頌暴力，而是為了理解國家形成、文明衝突與權力秩序如何被塑造。戰爭的歷史，實際上也是文明如何自我反思的歷史。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        西方戰爭史架構簡報｜以歷史分期、戰爭動因與演變模式為核心分析框架
+      </div>
+    </footer>
+  </body>
+</html>
